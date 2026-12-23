@@ -1,6 +1,7 @@
 const express = require('express');
 const mysql = require('mysql2');
 const bodyParser = require('body-parser');
+const fs = require('fs');
 const path = require('path');  // Required to resolve paths
 require('dotenv').config();  // Load environment variables from .env
 
@@ -18,6 +19,13 @@ const db = mysql.createConnection({
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
+    ssl: {
+        ca: fs.readFileSync(
+            path.join(__dirname, 'global-bundle.pem')
+        ),
+        rejectUnauthorized: true,
+        verifyIdentity: true
+    }
 });
 
 db.connect((err) => {

@@ -1,21 +1,21 @@
-version: '3.8'
 services:
   backend:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: abhiyadav260/collegeapplicationform_backend:${TAG:-latest}
+    container_name: college-backend
+    restart: unless-stopped
+
     environment:
-      - DB_HOST=${DB_HOST}
-      - DB_USER=${DB_USER}
-      - DB_PASSWORD=${DB_PASSWORD}
-      - DB_NAME=${DB_NAME}
+      DB_HOST: ${DB_HOST:?DB_HOST required}
+      DB_USER: ${DB_USER:?DB_USER required}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD required}
+      DB_NAME: ${DB_NAME:?DB_NAME required}
+
     ports:
       - "5000:5000"
-    volumes:
-      - .:/usr/src/app
+
     networks:
       - app-network
+
 networks:
   app-network:
     driver: bridge
-
